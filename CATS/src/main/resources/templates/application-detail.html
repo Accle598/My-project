@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Application Detail - CATS</title>
+
+    <link href="/vendor/bootstrap.min.css" rel="stylesheet">
+
+<th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{fragments/layout :: shell(${isOwner == false ? 'approvals' : 'history'})}"></th:block>
+<main class="page-main">
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+<div class="page-heading"><div><h1 th:text="${courseApplication.courseTitle}">Course application</h1><p th:text="${courseApplication.categoryName}"></p></div><div class="detail-state"><span th:replace="~{fragments/layout :: status(${courseApplication.status})}"></span><small th:text="${'Application #' + courseApplication.id}"></small></div></div>
+                <div class="detail-card">
+
+                    <dl class="row param-grid">
+                        <div class="col-md-4">
+                            <dt> Training Provider</dt>
+                            <dd th:if="${courseApplication.provider != null}" th:text="${courseApplication.providerName}">Provider</dd>
+                            <dd th:if="${courseApplication.provider == null}">Not Specified</dd>
+                        </div>
+                        <div class="col-md-4">
+                            <dt> Course Period</dt>
+                            <dd th:text="${courseApplication.fromDate} + ' to ' + ${courseApplication.toDate}">From to To</dd>
+                        </div>
+                        <div class="col-md-4">
+                            <dt> Total Course Fee</dt>
+                            <dd class="text-primary" th:text="${'S$ ' + #numbers.formatDecimal(courseApplication.fee,1,'COMMA',2,'POINT')}">S$ 0</dd>
+                        </div>
+
+                        <div class="col-12">
+                            <dt> Reason for training</dt>
+                            <dd class="fw-normal text-secondary mb-4" th:text="${courseApplication.justification}">Justification text</dd>
+                        </div>
+
+                        <div class="col-12" th:if="${courseApplication.dissemination != null and !courseApplication.dissemination.isEmpty()}">
+                            <dt> Knowledge sharing plan</dt>
+                            <dd class="fw-normal text-secondary mb-4" th:text="${courseApplication.dissemination}">Dissemination</dd>
+                        </div>
+
+                        <div class="col-12">
+                            <dt> Manager comment</dt>
+                            <dd>
+                                <div class="comment-box text-dark fw-normal" th:text="${courseApplication.managerComment != null ? courseApplication.managerComment : 'Pending supervisor review...'}">
+                                    Pending review
+                                </div>
+                            </dd>
+                        </div>
+
+                        <div class="col-12" th:if="${courseApplication.experienceComments != null}">
+                            <dt> Training feedback</dt>
+                            <dd>
+                                <div class="p-3 bg-light rounded-3 text-secondary fw-normal" th:text="${courseApplication.experienceComments}">-</div>
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <div class="pt-3 border-top d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                        <div>
+                            <a th:href="${isOwner == true ? '/employee/history' : '/manager/approvals'}" class="btn btn-outline-secondary"
+                               th:text="${isOwner == true ? 'Return to History' : 'Return to Approvals'}">
+                                 Return to History
+                            </a>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <a th:if="${isOwner == true and courseApplication.status == 'COMPLETED' and courseApplication.fee > 0 and (courseApplication.categoryName == 'EXTERNAL' or courseApplication.categoryName == 'CERTIFICATION')}"
+                               th:href="@{/employee/claims/new(applicationId=${courseApplication.id})}"
+                               class="btn btn-outline-primary">
+                                 Course fee claim
+                            </a>
+
+                            <a th:if="${isOwner == true and (courseApplication.status == 'APPLIED' or courseApplication.status == 'UPDATED')}"
+                               th:href="@{/employee/history/{id}/edit(id=${courseApplication.id})}"
+                               class="btn btn-warning">
+                                 Edit Application
+                            </a>
+
+                            <form method="post" th:action="@{/employee/history/{id}/withdraw(id=${courseApplication.id})}"
+                                  th:if="${isOwner == true and (courseApplication.status == 'APPLIED' or courseApplication.status == 'UPDATED')}"
+                                  onsubmit="return confirm('Are you sure you want to withdraw this application? ');">
+                                <button type="submit" class="btn btn-action-withdraw btn-outline-danger danger-button">
+                                     Withdraw Application
+                                </button>
+                            </form>
+
+                            <form method="post" th:action="@{/employee/history/{id}/cancel(id=${courseApplication.id})}"
+                                  th:if="${isOwner == true and courseApplication.status == 'APPROVED'}"
+                                  onsubmit="return confirm('Are you sure you want to cancel this approved application? ');">
+                                <button type="submit" class="btn btn-outline-danger danger-button">
+                                     Cancel Application
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-card border-success" th:if="${isOwner == true and courseApplication.status == 'APPROVED'}">
+                    <div class="d-flex align-items-center gap-2 text-success mb-3">
+
+                        <h5 class="fw-bold mb-0">Complete training</h5>
+                    </div>
+                    <p class="text-secondary small mb-3">Once the approved course has ended, submit your feedback to mark the training as completed.</p>
+
+                    <form method="post" th:action="@{/employee/history/{id}/complete(id=${courseApplication.id})}">
+                        <div class="mb-3">
+                            <label for="experienceComments">Training feedback</label><textarea id="experienceComments" name="experienceComments" rows="3" class="form-control" placeholder="Share your experience and what you learned." required></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success">
+                                 Complete training
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/vendor/bootstrap.bundle.min.js"></script>
+</main>
+</body>
+</html>

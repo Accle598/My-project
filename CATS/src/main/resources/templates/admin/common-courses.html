@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><title>All Course - CATS</title>
+<th:block th:replace="~{fragments/layout :: assets}"></th:block></head>
+<body><th:block th:replace="~{fragments/layout :: shell('common-courses')}"></th:block>
+<main class="page-main admin-content">
+<h1>Commonly Attended Course Catalogue</h1>
+<p>Choose which courses appear in the common catalogue.</p>
+<p role="status" th:if="${successMessage != null}" th:text="${successMessage}"></p>
+<p role="alert" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+<section id="common-courses" class="course-list-section" aria-label="Commonly Attended Course Catalogue">
+<p th:if="${#lists.isEmpty(commonCourses)}">No common courses selected. Add a course from All Course below.</p>
+<div class="table-scroll"><table th:unless="${#lists.isEmpty(commonCourses)}">
+<thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Training Provider</th><th>Course Fee (S$)</th><th>Actions</th></tr></thead>
+<tbody><tr th:each="entry : ${commonCourses}" th:attr="data-course-id=${entry.course.id}">
+<td th:text="${entry.course.id}"></td><td th:text="${entry.title}"></td><td th:text="${entry.category.name}"></td>
+<td th:text="${entry.provider.name}"></td><td th:text="${#numbers.formatDecimal(entry.fee, 1, 2)}"></td>
+<td><div class="table-actions"><form th:action="@{/admin/common-courses/{id}/delete(id=${entry.id})}" method="post">
+<button type="submit" class="danger-button">Remove from Common</button></form></div></td>
+</tr></tbody></table></div>
+</section>
+<section id="all-courses" class="course-list-section" aria-labelledby="all-courses-heading">
+<h2 id="all-courses-heading">All Course</h2>
+<p><a class="primary-button" th:href="@{/admin/courses/new}">Create Course</a></p>
+<p>Add courses to the common catalogue. Courses used by applications cannot be deleted.</p>
+<p th:if="${#lists.isEmpty(courses)}">No courses available.</p>
+<div class="table-scroll"><table th:unless="${#lists.isEmpty(courses)}">
+<thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Training Provider</th><th>Course Fee (S$)</th><th>Actions</th></tr></thead>
+<tbody><tr th:each="course : ${courses}" th:attr="data-course-id=${course.id}">
+<td th:text="${course.id}"></td><td th:text="${course.title}"></td><td th:text="${course.category.name}"></td>
+<td th:text="${course.provider.name}"></td><td th:text="${#numbers.formatDecimal(course.fee, 1, 2)}"></td>
+<td><div class="table-actions"><span th:if="${#lists.contains(commonCourseIds, course.id)}">Already Added</span>
+<form th:unless="${#lists.contains(commonCourseIds, course.id)}" th:action="@{/admin/common-courses/{courseId}/add(courseId=${course.id})}" method="post">
+<button type="submit">Add to Common</button></form>
+<form th:action="@{/admin/courses/{id}/delete(id=${course.id})}" method="post">
+<button type="submit" class="danger-button">Delete Course</button></form></div></td>
+</tr></tbody></table></div>
+</section>
+</main></body></html>

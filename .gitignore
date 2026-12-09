@@ -40,3 +40,6 @@ dist-ssr/
 .idea/
 .DS_Store
 Thumbs.db
+
+# PowerPoint build artifacts
+**/.ppt-build/

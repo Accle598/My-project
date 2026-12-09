@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>My Course History - CATS</title>
+
+    <link href="/vendor/bootstrap.min.css" rel="stylesheet">
+
+<th:block th:replace="~{fragments/layout :: assets}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{fragments/layout :: shell('history')}"></th:block>
+<main class="page-main">
+
+    <div class="container py-4">
+
+        <div th:if="${message}" class="alert alert-success alert-dismissible fade show d-flex align-items-center rounded-3 p-3 mb-4 shadow-sm" role="alert">
+
+            <div th:text="${message}">Action finished successfully.</div>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold text-dark mb-1">My training</h1>
+                <p class="text-secondary small mb-0">Your applications and training dates, in one place.</p>
+            </div>
+            <a th:href="@{/employee/apply}" class="primary-button">Apply for course</a>
+        </div>
+
+        <nav th:replace="~{fragments/navigation :: personal('list')}"></nav>
+        <div th:replace="~{fragments/pagination :: search}"></div>
+
+        <div th:if="${#lists.isEmpty(applications)}" class="history-card p-5 text-center">
+            <div class="py-4">
+
+                <h5 class="fw-bold text-dark mt-3">No matching applications</h5>
+                <p class="text-secondary small">Try another search or apply for a course to get started.</p>
+                <a th:href="@{/employee/apply}" class="btn btn-primary mt-2">
+                     Apply for a Course
+                </a>
+            </div>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(applications)}" class="history-card">
+            <div class="table-responsive">
+                <table class="table table-custom mb-0" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Course Title</th>
+                            <th>Category</th>
+                            <th>Course Period</th>
+                            <th class="text-end">Fee (S$)</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="app : ${applications}">
+                            <td>
+                                <a th:href="@{/employee/history/{id}(id=${app.id})}"
+                                   th:text="${app.courseTitle}"
+                                   class="course-title-link record-link">Course Title</a>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill bg-light text-dark border px-2 py-1" th:text="${app.categoryName}">Category</span>
+                            </td>
+                            <td>
+                                <span class="text-secondary small" th:text="${app.fromDate} + ' to ' + ${app.toDate}">From - To</span>
+                            </td>
+                            <td class="text-end">
+                                <span class="fw-semibold" th:text="'S$ ' + ${app.fee}">S$ 0</span>
+                            </td>
+                            <td>
+                                <span th:replace="~{fragments/layout :: status(${app.status})}"></span>
+                            </td>
+                            <td class="text-end">
+                                <a th:href="@{/employee/history/{id}(id=${app.id})}" class="btn btn-outline-primary">
+                                    Details
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div th:replace="~{fragments/pagination :: navigation}"></div>
+    </div>
+
+    <script src="/vendor/bootstrap.bundle.min.js"></script>
+</main>
+</body>
+</html>
