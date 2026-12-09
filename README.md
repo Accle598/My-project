@@ -1,4 +1,4 @@
-\# Software Engineering \& AI Projects
+# Software Engineering & AI Projects
 
 
 
@@ -6,15 +6,15 @@ A collection of software engineering and AI application projects developed durin
 
 
 
-\## Projects
+## Projects
 
 
 
-\### 1. AI Production Planning Agent
+### 1. AI Production Planning Agent
 
 
 
-\*\*Technologies:\*\* Python, FastAPI, React, Pydantic, LLM Agents, SQLite
+**Technologies:** Python, FastAPI, React, Pydantic, LLM Agents, SQLite
 
 
 
@@ -22,7 +22,7 @@ A multi-agent AI system designed to support production scheduling, disruption si
 
 
 
-\*\*Key Features:\*\*
+**Key Features:**
 
 \- Three specialised AI agents for data ingestion, production planning and risk monitoring.
 
@@ -34,15 +34,15 @@ A multi-agent AI system designed to support production scheduling, disruption si
 
 
 
-\[View Project](./Hackathon-AgentMate/)
+[View Project](./Hackathon-AgentMate/)
 
 
 
-\### 2. Course Application Tracking System (CATS)
+### 2. Course Application Tracking System (CATS)
 
 
 
-\*\*Technologies:\*\* Java, Spring Boot, Spring MVC, Spring Data JPA, MySQL, Spring Security, RESTful APIs
+**Technologies:** Java, Spring Boot, Spring MVC, Spring Data JPA, MySQL, Spring Security, RESTful APIs
 
 
 
@@ -50,7 +50,7 @@ A full-stack web application for managing employee training applications, approv
 
 
 
-\*\*Key Features:\*\*
+**Key Features:**
 
 \- Role-based workflows for employees, managers and administrators.
 
@@ -64,11 +64,11 @@ A full-stack web application for managing employee training applications, approv
 
 
 
-\[View Project](./CATS/)
+[View Project](./CATS/)
 
 
 
-\## About
+## About
 
 
 
